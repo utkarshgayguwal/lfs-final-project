@@ -1,0 +1,25 @@
+#!/bin/sh
+
+echo "Running Rector + Pint..."
+
+FILES=$(git diff --cached --name-only --diff-filter=ACM | grep ".php$")
+
+if [ -z "$FILES" ]; then
+    exit 0
+fi
+
+# Run Rector on staged files
+echo "Running Rector..."
+vendor/bin/rector process $FILES --no-progress-bar
+
+# Add Rector changes
+git add $FILES
+
+# Run Pint (formatting)
+echo "Running Pint..."
+vendor/bin/pint --dirty
+
+# Add Pint changes
+git add $FILES
+
+echo "Rector + Formatting applied."
