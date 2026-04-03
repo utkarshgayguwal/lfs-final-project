@@ -32,7 +32,7 @@ class LoginController extends Controller
         if (Auth::attempt($validated)) {
             $request->session()->regenerate();
 
-            return redirect()->intended('/')->with('You are logged in.');
+            return redirect('/')->with('success', 'Sign In Completed!');
         }
 
         return back()->withErrors([
