@@ -4,6 +4,16 @@
         <p class="text-muted-foreground text-sm mt-2">Capture your thoughts. Make a plan.</p>
     </header>
 
+    <div>
+        <a href="ideas" class="btn {{ request('status') == '' ? '' : 'btn-outlined' }} rounded-xl">All <span class="text-xs pl-3">{{ $statusCount->get('all') }}</span></a>
+        @foreach ($ideaStatus as $status)
+            <a href="ideas?status={{ $status->value }}"
+                class="btn {{ request('status') == $status->value ? '' : 'btn-outlined' }} rounded-xl">
+                {{ $status->label() }} <span class="text-xs pl-3">{{ $statusCount->get($status->value) }}</span>
+            </a>
+        @endforeach
+    </div>
+
     <div class="mt-10 text-muted-foreground">
         <div class="grid md:grid-cols-2 gap-6">
             @forelse($ideas as $idea)
