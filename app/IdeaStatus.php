@@ -19,8 +19,8 @@ enum IdeaStatus: string
         };
     }
 
-    public static function values()
+    public static function values(): array
     {
-        return array_map(fn ($status) => $status->value, self::cases());
+        return array_map(fn (IdeaStatus $status) => $status->value, self::cases());
     }
 }
