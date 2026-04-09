@@ -48,7 +48,8 @@ class IdeaController extends Controller
      */
     public function store(StoreIdeaRequest $request): void
     {
-        //
+        dd($request->all());
+        // dd('form submitted successfully');
     }
 
     /**

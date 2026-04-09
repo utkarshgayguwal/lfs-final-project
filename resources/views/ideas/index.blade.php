@@ -4,18 +4,16 @@
         <p class="text-muted-foreground text-sm mt-2">Capture your thoughts. Make a plan.</p>
 
 
-        <x-card
-        x-data
-        @click="$dispatch('open-modal', 'create-idea')"
-        is="button"
-        class="mt-10 w-full cursor-pointer h-32 text-left">
+        <x-card x-data @click="$dispatch('open-modal', 'create-idea')" is="button"
+            class="mt-10 w-full cursor-pointer h-32 text-left">
             <p>What is the Idea?</p>
         </x-card>
 
     </header>
 
     <div>
-        <a href="ideas" class="btn {{ request('status') == '' ? '' : 'btn-outlined' }} rounded-xl">All <span class="text-xs pl-3">{{ $statusCount->get('all') }}</span></a>
+        <a href="ideas" class="btn {{ request('status') == '' ? '' : 'btn-outlined' }} rounded-xl">All <span
+                class="text-xs pl-3">{{ $statusCount->get('all') }}</span></a>
         @foreach ($ideaStatus as $status)
             <a href="ideas?status={{ $status->value }}"
                 class="btn {{ request('status') == $status->value ? '' : 'btn-outlined' }} rounded-xl">
@@ -50,7 +48,38 @@
     </div>
 
     <x-modal name="create-idea" title="New Idea">
-        <p>Slot Content Here</p>
+        <form x-data="{ status: 'pending' }" x-ref="form"
+            @close-modal.window="
+                    status = 'pending';
+                    $refs.form.reset();
+            " method="POST"
+            action="{{ route('ideas.store') }}" autofocus>
+            @csrf
+
+            <div class="space-y-6">
+                <x-form.field label="Title" name="title" placeholder="Enter a Title" autofocus required />
+
+                <div class="space-y-2">
+                    <label for="status" class="label">Status</label>
+                    @foreach (App\IdeaStatus::cases() as $status)
+                        <button type="button" @click="status = @js($status->value)" class="btn flex-1 h-10"
+                            :class="status === @js($status->value) ? '' : 'btn-outlined'">{{ $status->label() }}</button>
+                    @endforeach
+                    <input type="hidden" name="status" x-model="status">
+                    <x-form.error name="status" />
+                </div>
+
+                <x-form.field label="Description" name="description" type="textarea"
+                    placeholder="Enter a description" />
+
+                <div class="flex justify-end gap-x-5">
+                    <button type="button" @click="$dispatch('close-modal')">Cancel</button>
+                    <button type="submit" class="btn">Create</button>
+                </div>
+            </div>
+
+
+        </form>
     </x-modal>
 
 </x-layout>
