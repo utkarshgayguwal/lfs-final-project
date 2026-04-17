@@ -46,10 +46,16 @@ class IdeaController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreIdeaRequest $request): void
+    public function store(StoreIdeaRequest $request)
     {
-        dd($request->all());
-        // dd('form submitted successfully');
+        $user = Auth::user();
+        $user->ideas()->create([
+            'title' => $request->title,
+            'description' => $request->description,
+            'status' => $request->status,
+        ]);
+
+        return redirect('/ideas');
     }
 
     /**
@@ -82,6 +88,7 @@ class IdeaController extends Controller
     public function destroy(Idea $idea)
     {
         $idea->delete();
+
         return redirect('/ideas');
     }
 }

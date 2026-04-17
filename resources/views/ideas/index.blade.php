@@ -4,7 +4,7 @@
         <p class="text-muted-foreground text-sm mt-2">Capture your thoughts. Make a plan.</p>
 
 
-        <x-card x-data @click="$dispatch('open-modal', 'create-idea')" is="button"
+        <x-card x-data @click="$dispatch('open-modal', 'create-idea')" is="button" data-test="button-create-idea"
             class="mt-10 w-full cursor-pointer h-32 text-left">
             <p>What is the Idea?</p>
         </x-card>
@@ -63,7 +63,7 @@
                     <label for="status" class="label">Status</label>
                     @foreach (App\IdeaStatus::cases() as $status)
                         <button type="button" @click="status = @js($status->value)" class="btn flex-1 h-10"
-                            :class="status === @js($status->value) ? '' : 'btn-outlined'">{{ $status->label() }}</button>
+                            :class="status === @js($status->value) ? '' : 'btn-outlined'" data-test="button-status-{{ $status->value }}" >{{ $status->label() }}</button>
                     @endforeach
                     <input type="hidden" name="status" x-model="status">
                     <x-form.error name="status" />
@@ -74,7 +74,7 @@
 
                 <div class="flex justify-end gap-x-5">
                     <button type="button" @click="$dispatch('close-modal')">Cancel</button>
-                    <button type="submit" class="btn">Create</button>
+                    <button type="submit" class="btn" data-test="button-submit" >Create</button>
                 </div>
             </div>
 
