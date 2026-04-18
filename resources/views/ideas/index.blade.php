@@ -48,12 +48,16 @@
     </div>
 
     <x-modal name="create-idea" title="New Idea">
-        <form x-data="{ status: 'pending' }" x-ref="form"
+        <form x-data="{
+            status: 'pending',
+            newLink: '',
+            links: []
+        }" x-ref="form"
             @close-modal.window="
                     status = 'pending';
                     $refs.form.reset();
-            " method="POST"
-            action="{{ route('ideas.store') }}" autofocus>
+            "
+            method="POST" action="{{ route('ideas.store') }}" autofocus>
             @csrf
 
             <div class="space-y-6">
@@ -63,7 +67,8 @@
                     <label for="status" class="label">Status</label>
                     @foreach (App\IdeaStatus::cases() as $status)
                         <button type="button" @click="status = @js($status->value)" class="btn flex-1 h-10"
-                            :class="status === @js($status->value) ? '' : 'btn-outlined'" data-test="button-status-{{ $status->value }}" >{{ $status->label() }}</button>
+                            :class="status === @js($status->value) ? '' : 'btn-outlined'"
+                            data-test="button-status-{{ $status->value }}">{{ $status->label() }}</button>
                     @endforeach
                     <input type="hidden" name="status" x-model="status">
                     <x-form.error name="status" />
@@ -72,9 +77,36 @@
                 <x-form.field label="Description" name="description" type="textarea"
                     placeholder="Enter a description" />
 
+                <div>
+                    <fieldset class="space-y-3">
+                        <legend class="label">Links</legend>
+
+
+
+                        <div class="flex gap-x-2 items-center">
+                            <input x-model="newLink" data-test="new-link-input" type="url" id="nav-link" placeholder="http://example.com"
+                                autocomplete="url" class="input flex-1" spellcheck="false">
+
+                            <button type="button" data-test="new-link-button" @click="links.push(newLink.trim()); newLink = ''"
+                                :disabled="newLink.trim().length === 0">
+                                <x-icons.close class="rotate-45" />
+                            </button>
+                        </div>
+
+                        <template x-for="(link, index) in links">
+                            <div class="flex gap-x-2 items-center">
+                                <input class="input" name="links[]" x-model="link" />
+                                <button type="button" @click="links.splice(index,1)" class="form-muted-icon">
+                                    <x-icons.close />
+                                </button>
+                            </div>
+                        </template>
+                    </fieldset>
+                </div>
+
                 <div class="flex justify-end gap-x-5">
                     <button type="button" @click="$dispatch('close-modal')">Cancel</button>
-                    <button type="submit" class="btn" data-test="button-submit" >Create</button>
+                    <button type="submit" class="btn" data-test="button-submit">Create</button>
                 </div>
             </div>
 

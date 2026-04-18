@@ -53,6 +53,7 @@ class IdeaController extends Controller
             'title' => $request->title,
             'description' => $request->description,
             'status' => $request->status,
+            'links' => $request->links,
         ]);
 
         return redirect('/ideas');

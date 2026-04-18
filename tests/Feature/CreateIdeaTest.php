@@ -12,6 +12,10 @@ it('user can add new idea', function () {
         ->fill('title', 'My New Idea')
         ->click('@button-status-completed')
         ->fill('description', 'This is an description')
+        ->fill('@new-link-input', 'www.laracast.com')
+        ->click('@new-link-button')
+        ->fill('@new-link-input', 'www.laravel.com')
+        ->click('@new-link-button')
         ->click('Create')
         ->assertPathIs('/ideas');
 
@@ -20,5 +24,6 @@ it('user can add new idea', function () {
         'title' => 'My New Idea',
         'status' => 'completed',
         'description' => 'This is an description',
+        'links' => ['www.laracast.com', 'www.laravel.com'],
     ]);
 });
